@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speel - De Schat van Professor Knoest 🏆</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="container" style="justify-content: flex-start; padding-top: 30px;">
+    <h1>🏰 De Schat van Professor Knoest 🏆</h1>
+
+    <div class="progress-container">
+      <div class="progress-info">
+        <span id="progress-text">Puzzel 1 van 7 — 0 opgelost</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div class="puzzle-nav" id="puzzle-nav">
+      <div class="puzzle-dot active">1</div>
+      <div class="puzzle-dot">2</div>
+      <div class="puzzle-dot">3</div>
+      <div class="puzzle-dot">4</div>
+      <div class="puzzle-dot">5</div>
+      <div class="puzzle-dot">6</div>
+      <div class="puzzle-dot">7</div>
+    </div>
+
+    <div id="spel-container" style="width:100%; max-width: 600px; margin-top: 15px;">
+      <!-- Puzzels worden hier geladen door spel.js -->
+    </div>
+
+    <div class="links-row" style="margin-top: 20px; margin-bottom: 30px;">
+      <a href="index.html" class="link">🏠 Startpagina</a>
+      <a href="ouders.html" class="link">👨‍👩‍👧 Voor ouders</a>
+    </div>
+  </div>
+
+  <script src="spel.js"></script>
+  <script>
+    // Wire up nav dots
+    document.querySelectorAll('.puzzle-dot').forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        toonPuzzel(i);
+      });
+    });
+
+    // Update progress percentage
+    const origToonPuzzel = toonPuzzel;
+    toonPuzzel = function(index) {
+      origToonPuzzel(index);
+      const solved = opgelost.filter(Boolean).length;
+      document.getElementById('progress-pct').textContent = Math.round((solved / 7) * 100) + '%';
+    };
+  </script>
+</body>
+</html>
